@@ -1,26 +1,26 @@
- PC-98 PCI/LAN 診断プログラム一式 + PCIPKT98 パッチャー
+ PC-98 PCI/LAN診断プログラム一式 + PCIPKT98パッチャー
  MS-DOS6.2 / Windows3.1 用
  Tiraruの電脳遊園地 / NOVACORE
 ================================================================
 
-■ これは何か
-  PC-9821Xa7 のPCI LANボード（MELCO LGY-PCI-TR、またはVIA VT86C926チップ）をMS-DOS6.2 / Windows3.1で
+■ How this?
+  PC-9821Xa7のPCI LANボード（MELCO LGY-PCI-TR、またはVIA VT86C926チップ）をMS-DOS6.2 / Windows3.1で
   使えるようにする過程で作った診断ツール群と、
   AT互換機用DOSパケットドライバ「PCIPKT.COM」を
-  PC-98 用に直す9バイトパッチのパッチャーです。
+  PC-98用に直す9バイトパッチのパッチャーです。
 
   犯人はカードでもケーブルでも二重化でもなく、
   AT用ドライバが割り込みコントローラ（8259 PIC）の操作を
   ATポート前提で行っていたことでした。
-  PC-98のPIC ポートは AT とは違うものを使っています
-    AT:    IMR 21h/A1h、EOI 20h/A0h、カスケード IRQ2
+  PC-98のPICポートはPCATとは違うものを使っています
+    PC/AT: IMR 21h/A1h、EOI 20h/A0h、カスケード IRQ2
     PC-98: IMR 02h/0Ah、EOI 00h/08h、カスケード bit7
 
 ■ 対象
-  ・VIA VT86C926系 PCI LANボード（LGY-PCI-TR 等）
-  ・PCIスロットのある PC-98（機種は問いません。山猫/渡来豚機でも。
+  ・VIA VT86C926系PCI LANボード（LGY-PCI-TR 等）
+  ・PCIスロットのあるPC-98（機種は問いません。山猫/渡来豚機でも。
     IRQやI/Oアドレスはドライバが自動検出します）
-  ・チップが違うLAN ボード（Realtek、Intel 等）や
+  ・チップが違うLANボード（Realtek、Intel等）や
     CバスのLANボードには使えません。
 
 ■ 実績
